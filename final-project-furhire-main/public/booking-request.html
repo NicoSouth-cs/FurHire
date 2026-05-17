@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Request booking</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: customer-side booking request form. Shows an
+       availability preview + date/time form. Client-side validation
+       mirrors the server's — both check the chosen slot is inside a
+       configured availability window and has no existing conflicting
+       booking. -->
+  <header id="site-header"></header>
+
+  <main class="container narrow">
+    <div class="card">
+      <h1>Request a booking</h1>
+      <p class="sub" id="service-summary">Loading service…</p>
+
+      <!-- ==== Availability preview (read-only) ==== -->
+      <div class="card inset">
+        <h3>Available time slots</h3>
+        <div id="availability-preview"></div>
+      </div>
+
+      <!-- ==== Booking form ==== -->
+      <form id="booking-form" novalidate>
+        <div class="form-error" role="alert"></div>
+
+        <div class="row two">
+          <div class="field">
+            <label for="date">Date <span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="date" name="date" />
+            <div class="error"></div>
+          </div>
+          <div class="field">
+            <label for="startTime">Preferred start time <span class="req" aria-hidden="true">*</span></label>
+            <input type="time" id="startTime" name="startTime" />
+            <div class="error"></div>
+          </div>
+        </div>
+        <p class="hint">The provider will confirm your request — you'll see the status on <em>My bookings</em>.</p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Send request</button>
+          <a id="back-link" href="index.html" class="btn ghost">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/booking-request.js"></script>
+</body>
+</html>

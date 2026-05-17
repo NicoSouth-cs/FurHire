@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Signing in…</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: transient post-OAuth page. By the time this loads,
+       the server has already set the httpOnly session cookie; the
+       bootstrap script in js/oauth-landing.js reads ?user= from the
+       URL, caches it in localStorage, scrubs the query string, then
+       redirects to the dashboard (or the originally-requested page).
+
+       NB: oauth-landing.js targets the <h1> and the first <p> inside
+       <main>. Keep one of each in the auth card so the error/status
+       writes resolve to the intended elements. -->
+  <main class="auth-shell">
+    <div class="auth-card auth-card-center">
+      <span class="spinner lg" role="status" aria-label="Signing in"></span>
+      <h1>Signing you in…</h1>
+      <p class="muted">You'll be redirected in a moment.</p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/oauth-landing.js"></script>
+</body>
+</html>

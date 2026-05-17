@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Privacy</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: privacy policy. Static legal copy.
+       Intentional hardcoded "Last updated" date — should reflect
+       version of the document, not page-load freshness. -->
+  <header id="site-header"></header>
+
+  <main class="container narrow legal-page">
+    <div class="page-head">
+      <div>
+        <h1>Privacy</h1>
+        <p class="muted small">Last updated April 22, 2026.</p>
+      </div>
+    </div>
+
+    <section class="card inset legal-summary">
+      <p class="muted small">Short version: we use your Lafayette Google account to sign you in, we store the data you enter (pets, listings, bookings, reviews), and we don't sell anything to anyone.</p>
+    </section>
+
+    <section class="card">
+      <h2>What we collect</h2>
+      <ul class="bullet">
+        <li><strong>From Google.</strong> When you sign in, Google shares your name and <code>@lafayette.edu</code> email with FurHire. We don't receive your password.</li>
+        <li><strong>From you.</strong> Anything you type into the app — pet profiles, service listings, availability, booking dates, review text.</li>
+        <li><strong>From your browser.</strong> A session cookie (so we know you're signed in), and basic request logs used to debug errors.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>How we use it</h2>
+      <ul class="bullet">
+        <li>To show listings to other users, match bookings, and render reviews.</li>
+        <li>To keep you signed in across page loads.</li>
+        <li>To investigate bugs when something breaks.</li>
+      </ul>
+      <p>We don't run analytics, ad trackers, or third-party scripts. Nothing leaves the FurHire server except the Google OAuth handshake when you sign in.</p>
+    </section>
+
+    <section class="card">
+      <h2>Cookies</h2>
+      <p>FurHire uses one cookie — <code>furhire_session</code> — to keep you signed in. It's an <em>httpOnly</em> cookie, which means JavaScript in the browser can't read it. It expires when you log out or close the browser long enough for the session to time out.</p>
+    </section>
+
+    <section class="card">
+      <h2>Who else sees your data</h2>
+      <ul class="bullet">
+        <li><strong>Other signed-in users</strong> see the public parts of your profile — your name, your pets, and any services you've listed.</li>
+        <li><strong>Customers and providers in a booking</strong> see each other's names so the booking can actually happen.</li>
+        <li><strong>FurHire admins</strong> (course staff) can see listings and user accounts to moderate the marketplace.</li>
+        <li><strong>Google</strong> sees the fact that you signed in to FurHire, per their own <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>.</li>
+      </ul>
+      <p>Nobody else. We don't sell data, and we don't share it with advertisers — we don't have any.</p>
+    </section>
+
+    <section class="card">
+      <h2>Your rights</h2>
+      <p>You can:</p>
+      <ul class="bullet">
+        <li>Edit your display name any time from the <a href="profile.html">Profile page</a>.</li>
+        <li>Delete any pet, listing, booking, or review you've created.</li>
+        <li>Ask us to delete your entire account by emailing <a href="mailto:furhire@lafayette.edu">furhire@lafayette.edu</a> from your Lafayette address.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Retention</h2>
+      <p>We keep data for as long as your account exists. If your account is deleted, pets and listings tied to it are removed; bookings and reviews are anonymized but kept so the other side of the booking still has a record.</p>
+      <p>Because FurHire is a course project, the database may be reset between semesters as part of grading.</p>
+    </section>
+
+    <section class="card">
+      <h2>Contact</h2>
+      <p>Privacy questions go to <a href="mailto:furhire@lafayette.edu">furhire@lafayette.edu</a>.</p>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

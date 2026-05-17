@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Leave a review</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: leave-a-review form. Gated server-side to the
+       booking's customer + status='completed'; one review per
+       booking (UNIQUE constraint on the DB). -->
+  <header id="site-header"></header>
+
+  <main class="container narrow">
+    <div class="card">
+      <h1>Leave a review</h1>
+      <p class="sub" id="booking-summary">Loading booking…</p>
+
+      <form id="review-form" novalidate>
+        <div class="form-error" role="alert"></div>
+
+        <div class="field">
+          <label for="rating-1">Rating <span class="req" aria-hidden="true">*</span></label>
+          <!-- Visual 5-star picker. The hidden input is what review.js
+               reads via `form.rating.value`. utils.js#initStarPickers
+               wires click / keyboard / hover on load. -->
+          <div class="star-picker" data-star-picker data-star-target="rating" aria-label="Rating from 1 to 5 stars">
+            <button type="button" id="rating-1" aria-label="1 star">★</button>
+            <button type="button" id="rating-2" aria-label="2 stars">★</button>
+            <button type="button" id="rating-3" aria-label="3 stars">★</button>
+            <button type="button" id="rating-4" aria-label="4 stars">★</button>
+            <button type="button" id="rating-5" aria-label="5 stars">★</button>
+          </div>
+          <input type="hidden" id="rating" name="rating" value="" />
+          <div class="error"></div>
+        </div>
+
+        <div class="field">
+          <label for="comment">Your review <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="comment" name="comment" rows="5" placeholder="What made this service great? Anything future customers should know?"></textarea>
+          <div class="error"></div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Submit review</button>
+          <a href="my-bookings.html" class="btn ghost">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/review.js"></script>
+</body>
+</html>

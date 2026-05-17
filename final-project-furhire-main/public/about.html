@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — About</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: marketing/about page. Static content describing
+       what FurHire is, how it works, and who it's for. Public —
+       no auth required. -->
+  <header id="site-header"></header>
+
+  <main class="container narrow legal-page">
+    <div class="page-head">
+      <div>
+        <h1>About FurHire</h1>
+        <p>A student-built marketplace for pet-led services at Lafayette College.</p>
+      </div>
+    </div>
+
+    <article class="card">
+      <h2>Our story</h2>
+      <p>FurHire started as a CS205 project with a simple idea: what if the pets on campus could have their own profiles — and offer services to other students? A golden retriever who's great with kids could do birthday visits. A service dog in training could host reading sessions. A cat who tolerates everything could be a comfort visit on finals week.</p>
+      <p>We built FurHire to make those connections happen: a place where pet owners list what their pets are trained to do, and students can book sessions with a few clicks.</p>
+    </article>
+
+    <article class="card">
+      <h2>How it works</h2>
+      <!-- Ordered list because the steps are sequential. -->
+      <ol class="numbered">
+        <li><strong>Register your pet.</strong> Add their name, species, and a short bio so others know who they'll be booking.</li>
+        <li><strong>List a service.</strong> Describe what your pet offers, set a fair price, and pick a duration.</li>
+        <li><strong>Set availability.</strong> Choose the weekly time slots when the service is bookable.</li>
+        <li><strong>Get booking requests.</strong> Accept, decline, or mark requests completed from one dashboard.</li>
+        <li><strong>Leave a review.</strong> After a booking wraps, both sides can help future customers with honest feedback.</li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <h2>Who it's for</h2>
+      <p>FurHire is open to anyone with a <strong>@lafayette.edu</strong> email. We keep the community closed to the college so listings stay local, accountable, and easy to trust.</p>
+      <p class="muted small">Not a Lafayette student, staff, or faculty member? You're welcome to browse listings — you just won't be able to book or list services from your current account.</p>
+    </article>
+
+    <article class="card">
+      <h2>Project context</h2>
+      <p>FurHire is a course project for CS205 at Lafayette College. It's a working demo, not a commercial product. We use it to practice building full-stack web applications — authentication, databases, APIs, accessible UIs, the works.</p>
+      <p>Curious about the stack? It's plain HTML/CSS/JavaScript on the frontend and Node.js with Express + SQLite on the backend. No frameworks, no build step — just the platform.</p>
+      <p class="actions">
+        <a class="btn" href="index.html">Browse services</a>
+        <a class="btn ghost" href="contact.html">Get in touch →</a>
+      </p>
+    </article>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

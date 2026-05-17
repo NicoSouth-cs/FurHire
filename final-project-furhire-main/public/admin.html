@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Admin</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: admin moderation dashboard. Two tables — services
+       (including soft-removed listings) and users (including
+       suspended). Actions: soft-remove listing, suspend/unsuspend
+       user. Access gated server-side by requireAdmin. -->
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Admin moderation</h1>
+        <p>Review and moderate listings and user accounts on FurHire.</p>
+      </div>
+    </div>
+
+    <div id="admin-root">
+      <!-- ==== Services table (soft-remove action) ==== -->
+      <section class="card">
+        <h2>Services</h2>
+        <div id="admin-services" aria-live="polite"></div>
+      </section>
+
+      <!-- ==== Users table (suspend / unsuspend actions) ==== -->
+      <section class="card">
+        <h2>Users</h2>
+        <div id="admin-users" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

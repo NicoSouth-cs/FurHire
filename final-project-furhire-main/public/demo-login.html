@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Demo Login</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Demo-only sign-in. Mounted only when the server is started with
+       FURHIRE_DEMO_MODE=true; the picker below POSTs to /auth/dev-login
+       which signs the same furhire_session cookie as the real OAuth
+       callback. Used during live demos to switch between seeded users
+       in one browser, one tab. NEVER deploy with the flag enabled. -->
+  <header id="site-header"></header>
+
+  <main class="auth-shell">
+    <div class="auth-split">
+      <aside class="auth-hero" aria-label="About FurHire">
+        <p class="kicker">Demo mode</p>
+        <div>
+          <h1>Pick a seeded user to sign in as.</h1>
+          <p>This page is only visible when the server is started with <code>FURHIRE_DEMO_MODE=true</code>. It bypasses Google OAuth so a presenter can switch actors mid-demo without juggling Google accounts.</p>
+        </div>
+        <ul>
+          <li>Same JWT cookie as the real OAuth flow</li>
+          <li>Five seeded personas (2 providers, 2 customers, 1 admin)</li>
+          <li>Off in production and during tests</li>
+        </ul>
+      </aside>
+
+      <div class="auth-card">
+        <h1>Demo Login</h1>
+        <p class="sub">Click a persona to sign in as that user.</p>
+
+        <div class="oauth-error" id="demo-error" role="alert"></div>
+
+        <div id="demo-disabled" class="alt" style="display:none">
+          Demo mode is not enabled. Start the server with
+          <code>FURHIRE_DEMO_MODE=true</code> and reload this page.
+        </div>
+
+        <div id="demo-picker" class="stack" style="display:none"></div>
+
+        <div class="divider"><span>Or</span></div>
+
+        <p class="alt">
+          Prefer the real flow? <a href="/login.html">Sign in with Google</a>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/demo-login.js"></script>
+</body>
+</html>

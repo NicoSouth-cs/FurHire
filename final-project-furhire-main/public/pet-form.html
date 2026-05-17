@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Pet</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: dual-purpose pet form. With ?id=… it prefills and
+       PUTs on save; without, it's a blank form that POSTs a new pet.
+       Name + species are required; description is optional.
+       Vacation mode lets owners hide their pet from new bookings
+       until a chosen end date. -->
+  <header id="site-header"></header>
+
+  <main class="container narrow">
+    <section class="page-head">
+      <div>
+        <h1 id="page-title">Add a pet</h1>
+        <p class="sub">Pets you register can offer services in the FurHire marketplace.</p>
+      </div>
+    </section>
+
+    <form id="pet-form" class="card" novalidate>
+      <div class="form-error" role="alert"></div>
+      <div class="form-success" role="status"></div>
+
+      <div class="field">
+        <label for="pet-name">Name <span class="req" aria-hidden="true">*</span></label>
+        <input id="pet-name" name="name" type="text" autocomplete="off" maxlength="80" required />
+        <div class="error"></div>
+      </div>
+
+      <div class="field">
+        <label for="pet-species">Species <span class="req" aria-hidden="true">*</span></label>
+        <input id="pet-species" name="species" type="text" placeholder="Dog, Cat, Parrot…" autocomplete="off" maxlength="40" required />
+        <div class="error"></div>
+      </div>
+
+      <div class="field">
+        <label for="pet-description">Description</label>
+        <textarea id="pet-description" name="description" rows="4" maxlength="2000" placeholder="Share a short bio and the skills this pet can offer."></textarea>
+        <p class="hint">Optional. This shows up on every listing this pet offers.</p>
+        <div class="error"></div>
+      </div>
+
+      <!-- ==== Vacation Mode ==== -->
+      <!-- Visible to the owner only. While active, the pet still
+           appears in marketplace listings (so customers know it
+           exists) but new bookings are rejected until the date
+           passes. Backend re-validates this on POST /api/bookings. -->
+      <fieldset class="card inset vacation-toggle">
+        <legend>Vacation Mode</legend>
+        <p class="sub">Your pet will still appear in Browse, but customers will not be able to book until the vacation date passes.</p>
+
+        <div class="field">
+          <label class="checkbox-row" for="vacation-mode">
+            <input id="vacation-mode" name="vacationMode" type="checkbox" />
+            <span>Pet is on vacation</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="vacation-until">Vacation until</label>
+          <input id="vacation-until" name="vacationUntil" type="date" />
+          <div class="error"></div>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button id="submit-btn" type="submit" class="btn">Save pet</button>
+        <a class="btn ghost" href="pets.html">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/pet-form.js"></script>
+</body>
+</html>

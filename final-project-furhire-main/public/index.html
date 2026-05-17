@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Browse Services</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: marketplace browse/search. Lists every active
+       service with client-side filters (search / category / species
+       / price / sort). Public — no auth required. -->
+  <header id="site-header"></header>
+
+  <main class="container">
+    <!-- ==== Hero ==== -->
+    <!-- Two-column: copy on the left, friendly SVG on the right.
+         The SVG is inline (no network request) and stylized rather
+         than realistic so it stays on-brand with the warm palette. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="kicker">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 6c-1.7 0-3 1.6-3 3.5S6.3 13 8 13s3-1.6 3-3.5S9.7 6 8 6zm8 0c-1.7 0-3 1.6-3 3.5s1.3 3.5 3 3.5 3-1.6 3-3.5S17.7 6 16 6zM4.5 11C3.1 11 2 12.3 2 14s1.1 3 2.5 3S7 15.7 7 14s-1.1-3-2.5-3zm15 0c-1.4 0-2.5 1.3-2.5 3s1.1 3 2.5 3S22 15.7 22 14s-1.1-3-2.5-3zM12 14c-3.9 0-7 2.7-7 6 0 1.7 1.3 3 3 3 1.4 0 2.4-.7 4-.7 1.6 0 2.6.7 4 .7 1.7 0 3-1.3 3-3 0-3.3-3.1-6-7-6z"/>
+          </svg>
+          Pet Services Marketplace
+        </p>
+        <h1 id="hero-title">Book pet-led services from trusted owners.</h1>
+        <p>From therapy visits to birthday parties — discover services offered by trained pets and their people, right from your Lafayette community.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#search-form">Browse listings</a>
+          <a class="btn ghost" href="about.html">How it works →</a>
+        </div>
+      </div>
+
+      <!-- Stylized friendly dog illustration. ~360x320 viewBox.
+           Uses palette colors so it adapts if tokens change. -->
+      <div class="hero-illustration" aria-hidden="true">
+        <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft ground shadow -->
+          <ellipse cx="180" cy="288" rx="120" ry="14" fill="#cfb997" opacity="0.4"/>
+
+          <!-- Dog body -->
+          <path d="M110 220 Q110 160 180 160 Q250 160 250 220 L250 270 Q250 285 235 285 L125 285 Q110 285 110 270 Z" fill="#c4654b"/>
+
+          <!-- Belly highlight -->
+          <ellipse cx="180" cy="248" rx="46" ry="28" fill="#e89a3c" opacity="0.55"/>
+
+          <!-- Front legs -->
+          <rect x="138" y="245" width="22" height="42" rx="10" fill="#a8523c"/>
+          <rect x="200" y="245" width="22" height="42" rx="10" fill="#a8523c"/>
+
+          <!-- Tail -->
+          <path d="M250 200 Q282 188 290 154 Q282 162 270 170 Q260 184 252 198 Z" fill="#c4654b"/>
+
+          <!-- Head -->
+          <circle cx="180" cy="140" r="62" fill="#c4654b"/>
+
+          <!-- Floppy ears -->
+          <path d="M122 110 Q108 120 114 158 Q124 168 138 160 Q138 130 130 112 Q126 105 122 110 Z" fill="#8a3f2c"/>
+          <path d="M238 110 Q252 120 246 158 Q236 168 222 160 Q222 130 230 112 Q234 105 238 110 Z" fill="#8a3f2c"/>
+
+          <!-- Snout -->
+          <ellipse cx="180" cy="156" rx="34" ry="26" fill="#fdefd4"/>
+
+          <!-- Nose -->
+          <ellipse cx="180" cy="138" rx="9" ry="7" fill="#2d241d"/>
+
+          <!-- Mouth -->
+          <path d="M180 148 Q180 162 168 162 M180 148 Q180 162 192 162" stroke="#2d241d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+          <!-- Eyes -->
+          <circle cx="158" cy="118" r="6" fill="#2d241d"/>
+          <circle cx="202" cy="118" r="6" fill="#2d241d"/>
+          <!-- Eye shines -->
+          <circle cx="160" cy="116" r="2" fill="#fff"/>
+          <circle cx="204" cy="116" r="2" fill="#fff"/>
+
+          <!-- Eyebrow patches -->
+          <ellipse cx="156" cy="106" rx="10" ry="4" fill="#8a3f2c" opacity="0.5"/>
+          <ellipse cx="204" cy="106" rx="10" ry="4" fill="#8a3f2c" opacity="0.5"/>
+
+          <!-- Heart pendant on collar -->
+          <path d="M172 200 Q172 195 178 195 Q180 195 180 198 Q180 195 182 195 Q188 195 188 200 Q188 207 180 213 Q172 207 172 200 Z" fill="#67847a"/>
+          <rect x="142" y="194" width="76" height="6" rx="3" fill="#67847a"/>
+
+          <!-- Paw prints in the corner -->
+          <g fill="#8a3f2c" opacity="0.18">
+            <ellipse cx="298" cy="86" rx="6" ry="8"/>
+            <ellipse cx="312" cy="78" rx="4" ry="6"/>
+            <ellipse cx="324" cy="86" rx="4" ry="6"/>
+            <ellipse cx="320" cy="100" rx="4" ry="6"/>
+            <ellipse cx="304" cy="100" rx="4" ry="6"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==== Filter bar: search + category + species + price + sort ==== -->
+    <form id="search-form" class="card filter-bar" role="search" aria-label="Filter services">
+      <div class="field">
+        <label for="search">Search</label>
+        <input id="search" type="search" placeholder="e.g. therapy, party, school…" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="filter-category">Category</label>
+        <select id="filter-category">
+          <option value="">All categories</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="filter-species">Species</label>
+        <select id="filter-species">
+          <option value="">All species</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="filter-price">Price</label>
+        <select id="filter-price">
+          <option value="">Any price</option>
+          <option value="under25">Under $25</option>
+          <option value="25to50">$25 – $50</option>
+          <option value="50to100">$50 – $100</option>
+          <option value="over100">Over $100</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sort-by">Sort by</label>
+        <select id="sort-by">
+          <option value="default">Default</option>
+          <option value="priceAsc">Price: low → high</option>
+          <option value="priceDesc">Price: high → low</option>
+          <option value="rating">Top rated</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+
+      <div class="field filter-submit">
+        <button type="submit" class="btn">Apply filters</button>
+      </div>
+    </form>
+
+    <!-- ==== Service-card grid (filled by home.js) ==== -->
+    <section id="services-grid" class="grid" aria-label="Services" aria-live="polite"></section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

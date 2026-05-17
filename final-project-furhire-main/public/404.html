@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Not Found</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: catch-all not-found page. Served by Express on any
+       non-/api path the static middleware didn't match. Gives the
+       user two navigation paths back into the app. -->
+  <header id="site-header"></header>
+
+  <main class="container narrow">
+    <div class="card center not-found">
+      <!-- Friendly paw + tipped food bowl. Inline so the page works
+           with no external assets. -->
+      <svg class="not-found-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Ground shadow -->
+        <ellipse cx="100" cy="148" rx="80" ry="6" fill="#cfb997" opacity="0.5"/>
+        <!-- Tipped food bowl -->
+        <ellipse cx="130" cy="120" rx="44" ry="10" fill="#8a3f2c"/>
+        <path d="M86 120 Q86 108 130 108 Q174 108 174 120 Q174 134 130 134 Q86 134 86 120 Z" fill="#c4654b"/>
+        <ellipse cx="130" cy="110" rx="40" ry="8" fill="#fdefd4"/>
+        <!-- Spilled kibble pieces -->
+        <ellipse cx="60" cy="138" rx="6" ry="4" fill="#8a6b4a"/>
+        <ellipse cx="48" cy="140" rx="5" ry="3" fill="#a8523c"/>
+        <ellipse cx="68" cy="132" rx="4" ry="3" fill="#8a6b4a"/>
+        <ellipse cx="38" cy="136" rx="4" ry="3" fill="#a8523c"/>
+        <!-- Big paw print on the left -->
+        <g fill="#67847a">
+          <ellipse cx="40" cy="60" rx="14" ry="20"/>
+          <ellipse cx="22" cy="42" rx="9" ry="13"/>
+          <ellipse cx="40" cy="28" rx="9" ry="13"/>
+          <ellipse cx="58" cy="42" rx="9" ry="13"/>
+          <ellipse cx="68" cy="68" rx="9" ry="13"/>
+        </g>
+      </svg>
+      <h1>Page not found</h1>
+      <p class="sub">The page you're looking for doesn't exist or may have moved. Let's get you back on track.</p>
+      <div class="form-actions form-actions-center">
+        <a class="btn" href="index.html">Back to browse</a>
+        <a class="btn ghost" href="dashboard.html">Go to dashboard</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

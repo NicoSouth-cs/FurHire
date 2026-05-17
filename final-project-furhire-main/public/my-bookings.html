@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — My Bookings</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: customer booking history. One row per booking the
+       caller has placed. Per-status actions: Cancel on pending,
+       Leave review on completed. -->
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>My bookings</h1>
+        <p>Services you have requested from other pets on FurHire.</p>
+      </div>
+      <a class="btn" href="index.html">Browse services</a>
+    </div>
+
+    <section id="bookings-root" class="card" aria-live="polite"></section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/my-bookings.js"></script>
+</body>
+</html>

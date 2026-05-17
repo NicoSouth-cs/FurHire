@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Provider Profile</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: public provider profile. Shows the provider's
+       name, a weighted aggregate rating across all their services,
+       and a grid of their active listings. No auth required;
+       suspended providers 404 so they're invisible to the public. -->
+  <header id="site-header"></header>
+
+  <main class="container">
+    <!-- ==== Header: provider name + weighted aggregate rating ==== -->
+    <section id="provider-header" class="page-head"></section>
+
+    <!-- ==== Grid of the provider's active service listings ==== -->
+    <section id="provider-services" class="grid"></section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/provider.js"></script>
+</body>
+</html>

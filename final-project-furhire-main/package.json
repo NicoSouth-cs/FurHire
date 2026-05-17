@@ -1,0 +1,26 @@
+{
+  "name": "furhire",
+  "version": "1.0.0",
+  "description": "FurHire — pet services marketplace. Express/SQLite backend + vanilla HTML/CSS/JS frontend.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-reporter=spec",
+    "test:watch": "node --test --watch",
+    "coverage": "node --test --experimental-test-coverage --test-reporter=spec",
+    "db:reset": "node -e \"const fs=require('fs');['SQL/furhire.db','SQL/furhire.db-wal','SQL/furhire.db-shm'].forEach(f=>fs.rmSync(f,{force:true}));console.log('[reset] cleared SQLite files — auto-bootstrap will re-seed on next npm start')\""
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "jsonwebtoken": "^9.0.3",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.2.2"
+  }
+}

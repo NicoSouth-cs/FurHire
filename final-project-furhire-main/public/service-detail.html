@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Service</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: public service detail page. Header with title /
+       price / rating / "Request booking" CTA, description, pet +
+       provider card (provider name is a link), weekly availability,
+       and up to 3 reviews (with "see all" link to the full list).
+       Public — no auth. -->
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div id="vacation-banner"></div>
+    <!-- ==== Header: title, price, rating, "Request booking" CTA ==== -->
+    <section id="service-header"></section>
+
+    <!-- ==== About + Offered-by (two-column card row) ==== -->
+    <section class="grid two">
+      <div class="card">
+        <h2>About this service</h2>
+        <div id="service-description"></div>
+      </div>
+
+      <div class="card">
+        <h2>Offered by</h2>
+        <div id="service-pet"></div>
+      </div>
+    </section>
+
+    <!-- ==== Weekly availability slots ==== -->
+    <section class="card">
+      <h2>Availability</h2>
+      <div id="service-availability"></div>
+    </section>
+
+    <!-- ==== Reviews (first 3 + "see all" link when > 3) ==== -->
+    <section class="card">
+      <h2>Reviews</h2>
+      <div id="service-reviews"></div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/service-detail.js"></script>
+</body>
+</html>

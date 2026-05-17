@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: signed-in overview. Four stat tiles (pets,
+       services, bookings, incoming requests) + an onboarding
+       "Get started" list. Data fills in via public/js/dashboard.js. -->
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Your dashboard</h1>
+        <p>A quick overview of your pets, services, bookings, and incoming requests.</p>
+      </div>
+    </div>
+
+    <!-- ==== Quick stats tiles (filled by dashboard.js) ==== -->
+    <section class="stats" aria-label="Account summary">
+      <div class="card stat">
+        <span class="stat-icon" aria-hidden="true">🐾</span>
+        <h3>Pets</h3>
+        <p id="stat-pets">—</p>
+        <a class="btn small ghost" href="pets.html">Manage pets →</a>
+      </div>
+      <div class="card stat">
+        <span class="stat-icon" aria-hidden="true">💼</span>
+        <h3>Active services</h3>
+        <p id="stat-services">—</p>
+        <a class="btn small ghost" href="pets.html">Manage services →</a>
+      </div>
+      <div class="card stat">
+        <span class="stat-icon" aria-hidden="true">📅</span>
+        <h3>Your bookings</h3>
+        <p id="stat-bookings">—</p>
+        <a class="btn small ghost" href="my-bookings.html">View bookings →</a>
+      </div>
+      <div class="card stat">
+        <span class="stat-icon" aria-hidden="true">📨</span>
+        <h3>Pending requests</h3>
+        <p id="stat-requests">—</p>
+        <a class="btn small ghost" href="provider-requests.html">Review requests →</a>
+      </div>
+    </section>
+
+    <!-- ==== Onboarding guide (static links into each major flow) ==== -->
+    <section class="card">
+      <h2>Get started</h2>
+      <p class="muted small sub-tight">A few things you can do right now.</p>
+      <ul class="bullet">
+        <li><a href="pets.html">Add a pet</a> — register one of your pets before listing a service.</li>
+        <li><a href="index.html">Browse services</a> — find services other pets offer in the marketplace.</li>
+        <li><a href="my-bookings.html">My bookings</a> — track services you have requested.</li>
+        <li><a href="provider-requests.html">Incoming requests</a> — accept, decline, or complete bookings for your services.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

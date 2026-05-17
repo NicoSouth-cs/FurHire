@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurHire — Service listing</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner" role="alert">FurHire requires JavaScript. Please enable it to continue.</div>
+  </noscript>
+  <!-- Top-level: dual-purpose service listing form. With ?id= it
+       prefills and PUTs; without, it's a blank form that POSTs a new
+       service. ?petId= preselects a pet when arriving from the
+       "+ New service" button on pets.html. The pet dropdown is
+       DISABLED in edit mode — we don't let users move a service to
+       a different pet because reviews/bookings are anchored to the
+       original pet. -->
+  <header id="site-header"></header>
+
+  <main class="container narrow">
+    <div class="card">
+      <h1 id="page-title">Create service listing</h1>
+      <p class="sub">Describe what your pet offers and set the price and duration.</p>
+
+      <form id="service-form" novalidate>
+        <div class="form-error" role="alert"></div>
+
+        <div class="field">
+          <label for="pet">Pet providing the service <span class="req" aria-hidden="true">*</span></label>
+          <select id="pet" name="pet"></select>
+          <p class="hint">Anchored at creation — to move a service, create a new listing.</p>
+          <div class="error"></div>
+        </div>
+
+        <div class="field">
+          <label for="title">Title <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="title" name="title" maxlength="80" placeholder="Friendly dog walks in the park" />
+          <div class="error"></div>
+        </div>
+
+        <div class="field">
+          <label for="category">Category <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="category" name="category" maxlength="50" placeholder="Walking, Companionship, Training…" />
+          <div class="error"></div>
+        </div>
+
+        <div class="field">
+          <label for="description">Description <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="description" name="description" rows="4" maxlength="2000" placeholder="What makes this service special? Who is it for?"></textarea>
+          <div class="error"></div>
+        </div>
+
+        <div class="row two">
+          <div class="field">
+            <label for="price">Price (USD) <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="price" name="price" min="0" max="9999" step="0.01" />
+            <div class="error"></div>
+          </div>
+          <div class="field">
+            <label for="duration">Duration (minutes) <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="duration" name="duration" min="1" max="480" />
+            <div class="error"></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Save service</button>
+          <a href="pets.html" class="btn ghost">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-api.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/service-form.js"></script>
+</body>
+</html>
